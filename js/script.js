@@ -153,3 +153,33 @@ setInterval(function () {
     secondsOnSite++;
     visitTimer.textContent = `You've been here for ${formatTime(secondsOnSite)}`;
 }, 1000);
+
+// Color theme picker (innovation feature): change and remember the site's accent color
+const colorOptions = document.querySelectorAll(".color-option");
+const validThemes = ["lavender", "rose", "mint", "honey"];
+
+function applyColorTheme(theme) {
+    // Fall back to the default theme if the saved value is not valid
+    if (!validThemes.includes(theme)) {
+        theme = "lavender";
+    }
+
+    document.body.dataset.theme = theme;
+    localStorage.setItem("colorTheme", theme);
+
+    // Mark the selected color button as active
+    colorOptions.forEach(function (option) {
+        const isSelected = option.dataset.theme === theme;
+        option.classList.toggle("active", isSelected);
+        option.setAttribute("aria-pressed", isSelected);
+    });
+}
+
+colorOptions.forEach(function (option) {
+    option.addEventListener("click", function () {
+        applyColorTheme(option.dataset.theme);
+    });
+});
+
+// Apply the saved theme when the page loads
+applyColorTheme(localStorage.getItem("colorTheme"));
