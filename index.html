@@ -25,7 +25,18 @@
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
-            <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+            <div class="nav-controls">
+                <!-- Color theme picker -->
+                <div class="color-picker" role="group" aria-label="Choose a color theme">
+                    <button class="color-option" type="button" data-theme="lavender"
+                        aria-label="Lavender theme"></button>
+                    <button class="color-option" type="button" data-theme="rose" aria-label="Rose theme"></button>
+                    <button class="color-option" type="button" data-theme="mint" aria-label="Mint theme"></button>
+                    <button class="color-option" type="button" data-theme="honey" aria-label="Honey theme"></button>
+                </div>
+
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">🌙</button>
+            </div>
         </nav>
     </header>
 
