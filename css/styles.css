@@ -62,7 +62,7 @@ nav {
 }
 
 .logo {
-   color: #4b4b7c;
+   color: var(--primary-dark);
    font-size: 1.6rem;
 }
 
@@ -79,7 +79,7 @@ nav {
 }
 
 .nav-links a:hover {
-   color: #6c63a8;
+   color: var(--primary);
 }
 
 /* Dark mode toggle button */
@@ -625,7 +625,8 @@ body.dark-mode .nav-links a:hover {
 /* Keep button text readable on hover */
 body.dark-mode .hero a:hover,
 body.dark-mode #contact-form button:hover {
-   background-color: #7a6db0;
+   background-color: var(--primary);
+   filter: brightness(0.85);
 }
 
 /* Brighter feedback colors for dark background */
