@@ -100,6 +100,53 @@ nav {
    transform: scale(1.1);
 }
 
+/* Navigation controls (color picker + dark mode button) */
+.nav-controls {
+   display: flex;
+   align-items: center;
+   gap: 15px;
+}
+
+.color-picker {
+   display: flex;
+   gap: 8px;
+}
+
+.color-option {
+   width: 24px;
+   height: 24px;
+   border: none;
+   border-radius: 50%;
+   cursor: pointer;
+   transition: transform 0.2s ease;
+}
+
+.color-option:hover {
+   transform: scale(1.15);
+}
+
+/* Ring around the selected color */
+.color-option.active {
+   box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--text);
+}
+
+/* Preview color of each option */
+.color-option[data-theme="lavender"] {
+   background-color: #7a6db0;
+}
+
+.color-option[data-theme="rose"] {
+   background-color: #b0577a;
+}
+
+.color-option[data-theme="mint"] {
+   background-color: #2f7d7a;
+}
+
+.color-option[data-theme="honey"] {
+   background-color: #8a6d1f;
+}
+
 /* =========================
 Home / Hero Section
 ========================= */
