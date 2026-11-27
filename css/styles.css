@@ -567,6 +567,27 @@ footer p {
 }
 
 /* =========================
+Color Themes (Innovation feature)
+========================= */
+
+/* Lavender is the default theme (colors defined in :root) */
+
+body[data-theme="rose"] {
+   --primary: #b0577a;
+   --primary-dark: #8a3f5c;
+}
+
+body[data-theme="mint"] {
+   --primary: #2f7d7a;
+   --primary-dark: #1f5c5a;
+}
+
+body[data-theme="honey"] {
+   --primary: #8a6d1f;
+   --primary-dark: #6b5418;
+}
+
+/* =========================
 Dark Mode
 ========================= */
 
