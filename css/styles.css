@@ -641,6 +641,19 @@ body.dark-mode #quote-text.quote-error {
    color: #ff8a80;
 }
 
+/* Lighter heading colors for each theme in dark mode */
+body.dark-mode[data-theme="rose"] {
+   --primary-dark: #f2bfd3;
+}
+
+body.dark-mode[data-theme="mint"] {
+   --primary-dark: #b5e6e3;
+}
+
+body.dark-mode[data-theme="honey"] {
+   --primary-dark: #f0dca0;
+}
+
 /* =========================
 Responsive Design
 ========================= */
