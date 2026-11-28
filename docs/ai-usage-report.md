@@ -1,126 +1,89 @@
-# AI Usage Report - Assignment 2
+# AI Usage Report - Assignment 4
 
-## AI Tool Used
+## Tools Used & Use Cases
 
-I used ChatGPT as an AI-assisted development tool while working on Assignment 2 of my personal portfolio.
+I used **Claude (Opus 5.5)** by Anthropic as an AI assistant during Assignment 4.
 
-The purpose of using AI was to support my learning, help me understand possible solutions, review my implementation, and improve the interactivity and usability of the portfolio.
+I used the same conversation that I started in Assignment 3. The Assignment 4 work in that conversation starts on 2026-11-26, when I shared the Assignment 4 instructions.
 
-## How I Used AI
+Claude suggested code and explained it step by step. I applied every change myself in VS Code, tested it, and committed each step separately.
 
 ### Planning
 
-ChatGPT helped me review the Assignment 2 requirements and identify the new features that needed to be added to my existing Assignment 1 portfolio.
+Claude compared the Assignment 4 requirements with my Assignment 3 portfolio and listed what was still needed: an innovation feature, final polish, documentation, and the presentation. It suggested three ideas for the innovation feature: an Arabic/English language switch, a color theme picker, and a small Pentomino puzzle game. Claude recommended the language switch, but I chose the **color theme picker** because it fits my pastel design and builds on the dark mode I already made.
 
-I used the suggestions to plan the implementation of dynamic content, form validation, user feedback, and simple transitions.
+### Code Generation
 
-### HTML
+Claude suggested the HTML, CSS, and JavaScript for the color theme picker:
 
-ChatGPT helped me determine how to extend the existing project cards with interactive controls.
+- Four color buttons in the navigation bar with `aria-label` attributes
+- CSS variables for each theme, plus lighter heading colors for each theme in dark mode
+- A JavaScript function that applies the theme, saves it in `localStorage`, marks the selected button, and falls back to the default theme if the saved value is invalid
 
-I added Show Details buttons and additional project information to the existing project cards. The HTML structure was reviewed to make sure the JavaScript could access the correct elements.
+### Debugging
 
-I also reviewed the contact form structure to ensure that the Name, Email, and Message fields could be validated correctly.
+- After adding the themes, the logo did not change color in dark mode. Claude explained that an older dark mode rule from Assignment 3 forced the logo to white, and suggested removing the logo from that rule.
+- The theme still did not appear at first. Claude suggested a hard refresh, which showed the problem was the browser using an old version of the CSS file.
+- Earlier, the circles appeared as plain white buttons. Claude explained that I was viewing the deployed site, which did not have the new CSS yet.
 
-### CSS
+### Code Review and Project Cleanup
 
-ChatGPT provided suggestions for styling the new interactive elements while keeping the existing pastel theme of the portfolio.
+Claude noticed that macOS `.DS_Store` files were committed to the repository. It suggested adding them to `.gitignore` and removing them with `git rm --cached`.
 
-I used CSS to style the Show Details buttons and hidden project information.
+### Documentation Support
 
-I also added hover effects and transitions to provide visual feedback when users interact with buttons and project cards.
+Claude drafted the README, this report, and the technical documentation based on the features in my project. I reviewed the drafts against my actual project.
 
-For the contact form, I added different styles for success and error messages so that the feedback is easy to understand.
+### Presentation
 
-### JavaScript
+- **Slides:** Claude created the slide deck (layout, design, and text) based on my project and on my answers about my motivation and future plans. I reviewed every slide and asked for changes, for example to describe my ChatGPT use in Assignments 1–2 in more detail. I exported the final deck as `presentation/slides.pdf`.
+- **Script:** Claude drafted speaker notes for each slide. I used them as a guide for what to say in the video.
+- **Voice-over and video:** I recorded the video myself with macOS screen recording, using my own voice. No AI was used for the voice-over or for video editing.
 
-ChatGPT helped me understand how to use JavaScript event listeners and DOM manipulation for the Assignment 2 features.
+## Benefits & Challenges
 
-For the project cards, JavaScript listens for button clicks and shows or hides additional project information. The button text also changes between Show Details and Hide Details.
+### Benefits
 
-For the contact form, JavaScript validates the user's input before displaying a confirmation message.
+- Building the feature in small steps (HTML, CSS, JavaScript) with a commit after each step made it easy to find problems.
+- I learned how to design a theme system that works together with dark mode.
+- AI helped me find the cause of bugs quickly, such as the old dark mode rule that affected the logo.
+- Claude checked color contrast so the new colors kept the Accessibility score at 100.
 
-The validation checks for empty fields and checks whether the email has a basic valid format.
+### Challenges and Limitations
 
-If the input is invalid, an error message is displayed. If the input is valid, a success message is displayed and the form is reset.
+- At one point I lost track of what we were building, and I had to ask for the overall plan again before continuing.
+- Some problems were not code problems (browser cache, viewing the deployed site instead of the local file), so I had to test carefully to understand what was happening.
+- The AI's first recommendation for the innovation feature (language switch) was not my final choice. I had to decide which idea fit my project and my time best.
 
-### Debugging and Testing
+## Learning Outcomes
 
-I used ChatGPT to help review problems that appeared while adding the new features.
+- How to build a theme system with CSS variables and `data-*` attributes
+- How CSS specificity decides which rule wins (for example, `body.dark-mode[data-theme="rose"]` over `body.dark-mode`)
+- How to manage two independent states in `localStorage`
+- How to validate saved data and use a default value
+- How `aria-label` and `aria-pressed` make icon-only buttons accessible
+- How to keep a repository clean with `.gitignore` and `git rm --cached`
+- That browser caching can hide changes, and how a hard refresh fixes it
 
-I tested the Show Details buttons to make sure each button displayed the correct project information and could hide it again.
+## Responsible Use & Modifications
 
-I also tested the contact form with empty fields, an invalid email address, and valid information.
+- I chose the innovation feature myself and did not follow the AI's first recommendation.
+- I applied every change manually in small steps instead of copying whole files.
+- I tested each feature after adding it: all four themes in light and dark mode, saving after refresh, mobile view, Lighthouse (99-100 in all categories), and the console (no errors).
+- Commits that contain AI-assisted code include `Assisted-by: Claude (Opus 5.5)`.
+- I can explain how each feature works.
 
-When something did not work as expected, I reviewed the HTML, CSS, and JavaScript and modified the suggested solution before keeping it.
+## Usage Log
 
-### Documentation
-
-ChatGPT assisted me with organizing and improving the project documentation, including the README, AI usage report, and technical documentation.
-
-I updated the documentation so that it describes the actual Assignment 2 features implemented in the project.
-
-## Review and Modification of AI Suggestions
-
-I did not use AI-generated suggestions without reviewing them.
-
-I added changes to the project step by step and tested them in the browser.
-
-I reviewed the suggested HTML, CSS, and JavaScript to understand how they worked before including them in the project.
-
-I also modified suggestions when necessary so that they matched my existing project structure, design, and Assignment 2 requirements.
-
-For example, the new interactive project details were added to my existing project cards instead of replacing the original portfolio structure.
-
-The contact form validation was also adapted to work with the form that was already created in Assignment 1.
-
-## Benefits of Using AI
-
-Using ChatGPT helped me:
-
-- Understand how JavaScript can respond to user actions.
-- Practice DOM manipulation and event listeners.
-- Implement Show/Hide dynamic content.
-- Add form validation and user feedback.
-- Improve error handling.
-- Add simple CSS transitions and hover effects.
-- Debug problems more efficiently.
-- Improve the organization of my documentation.
-
-## Challenges and Limitations
-
-AI suggestions did not always match my existing project exactly.
-
-Some suggestions needed to be adjusted to work with my existing HTML structure, CSS theme, and JavaScript.
-
-This showed me that AI-generated code should be reviewed, understood, tested, and modified instead of being accepted automatically.
-
-## What I Learned
-
-Through Assignment 2, I learned how to make an existing website more interactive using JavaScript.
-
-I practiced event listeners, DOM manipulation, form validation, error handling, user feedback, and CSS transitions.
-
-I also learned how to extend an existing project without rebuilding it from the beginning.
-
-Using AI helped support the development process, but I reviewed, tested, and modified the suggestions before including them in the final project.
-
-## AI Usage Log
-
-| Tool | Date | Purpose | Files Affected | What I Changed |
-|---|---|---|---|---|
-| ChatGPT | 2026-10-17 | Plan Assignment 2 improvements and review the existing portfolio structure | README.md, index.html, css/styles.css, js/script.js | I reviewed the suggestions and adapted them to my existing Assignment 1 portfolio. |
-| ChatGPT | 2026-10-17 | Add interactive Show/Hide project details | index.html, css/styles.css, js/script.js | I added the project detail sections, styled the buttons, tested the interaction, and adjusted the JavaScript to work with my HTML structure. |
-| ChatGPT | 2026-10-17 | Add contact form validation and user feedback | index.html, css/styles.css, js/script.js | I reviewed and modified the validation logic, added error and success feedback, and tested valid and invalid form input. |
-| ChatGPT | 2026-10-18 | Improve Assignment 2 documentation | README.md, docs/ai-usage-report.md, docs/technical-documentation.md | I reviewed the generated documentation and modified it to match the actual structure and features of my project. |
-| ChatGPT | 2026-10-18 | Debug the Show Details interaction | js/script.js | I inspected and corrected the JavaScript closing syntax, then tested both project buttons locally and on GitHub Pages. |
-| ChatGPT | 2026-10-18 | Test the deployed portfolio | GitHub Pages deployment | I tested Show Details, Hide Details, valid form submission, and invalid email validation after deployment. |
-| ChatGPT (GPT-5.6) | 2026-10-17 to 2026-10-19 | Review Assignment 2 requirements, plan and implement interactive project details, contact form validation and user feedback, debug the project, update documentation, and verify the deployed website | index.html, css/styles.css, js/script.js, README.md, docs/ai-usage-report.md, docs/technical-documentation.md | I reviewed and adapted the suggestions to my existing Assignment 1 portfolio, modified the HTML, CSS, JavaScript, and documentation as needed, and tested the project locally and on GitHub Pages. I verified the Show Details/Hide Details buttons for both projects, valid form submission, invalid email validation, success/error feedback, and the final GitHub Pages deployment. |
+| ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
+|----|--------------|------|---------|----------------|------------------------------------------|
+| C01 | Claude (Opus 5.5) | 2026-11-26 to 2026-11-28 | Plan Assignment 4; set up the repository; build the color theme picker; remove `.DS_Store` files; debug theme colors in dark mode; review Lighthouse and console results; draft documentation | index.html, css/styles.css, js/script.js, .gitignore, README.md, docs/technical-documentation.md, docs/ai-usage-report.md | I chose the color theme picker instead of the AI's recommended language switch. I applied each change myself and committed after every step. I tested all four themes in light and dark mode, saving after refresh, and mobile view. I ran Lighthouse on the deployed site (99-100 in all categories) and confirmed there were no console errors. I reviewed the documentation drafts against my project. |
+| A01 | Claude (Opus 5.5) | 2026-11-28 | Presentation slide deck and speaker notes | presentation/slides.pdf | Claude built the deck from my project and my answers about my motivation and future plans. I reviewed every slide, asked for the AI slide to describe my ChatGPT use in Assignments 1–2, checked that all information is correct, and used the speaker notes as a guide when recording the video. |
 
 ## Declaration
 
 Name: Hawra Alyousif
 Student ID: 202362970
-Date: 2026-10-19
+Date: 2026-11-28
 
-I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all the code I submitted. I understand that undeclared AI use or a false declaration will be treated as plagiarism according to KFUPM regulations
+I declare that this report and the attached evidence document all of my AI use in this assignment, with complete and unedited conversations, and that I understand and can explain all the code I submitted. I understand that undeclared AI use or a false declaration will be treated as plagiarism according to KFUPM regulations.
